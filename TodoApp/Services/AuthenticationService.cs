@@ -18,7 +18,7 @@ namespace TodoApp.Services
             try
             {
                 User user = _userRepository.GetByEmployeeId(employeeId);
-                return user.Password == password;
+                return user.Password.Equals(password);
             }
             catch (UserNotFoundException)
             {
