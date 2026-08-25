@@ -2,7 +2,7 @@
 
 namespace TodoApp.Models
 {
-    public class Task
+    public class TodoTask
     {
         public Guid Id { get; set; }
 
