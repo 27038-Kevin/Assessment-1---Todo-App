@@ -104,7 +104,9 @@ namespace TodoApp.Repository
                                             ?? throw new TaskNotFoundException();
             _tasks.Remove(taskToBeDeleted);
 
-            File.WriteAllText(_tasksFile, JsonSerializer.Serialize(_tasks));
+            File.WriteAllText(
+                _tasksFile,
+                JsonSerializer.Serialize(_tasks));
         }
 
         public void Update(
@@ -124,6 +126,10 @@ namespace TodoApp.Repository
             task.TargetDate = targetDate;
             task.Recurrence = taskRecurrence;
             task.Status = taskStatus;
+
+            File.WriteAllText(
+                _tasksFile,
+                JsonSerializer.Serialize(_tasks));
         }
     }
 }

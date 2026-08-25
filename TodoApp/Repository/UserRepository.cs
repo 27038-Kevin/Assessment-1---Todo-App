@@ -24,7 +24,10 @@ namespace TodoApp.Repository
 
         public void Add(User user)
         {
-            File.AppendAllText(_usersFile, JsonSerializer.Serialize(user));
+            File.AppendAllText(
+                _usersFile,
+                JsonSerializer.Serialize(user));
+
             _users.Add(user);
         }
 
@@ -46,6 +49,10 @@ namespace TodoApp.Repository
 
             user.Name = name;
             user.Password = password;
+
+            File.WriteAllText(
+                _usersFile,
+                JsonSerializer.Serialize(_users));
         }
     }
 }
