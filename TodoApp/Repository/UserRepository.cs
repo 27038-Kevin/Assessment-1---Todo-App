@@ -29,6 +29,7 @@ namespace TodoApp.Repository
                 JsonSerializer.Serialize(user));
 
             _users.Add(user);
+            _employeeIds.Add(user.EmployeeId);
         }
 
         public User GetById(Guid id)

@@ -41,6 +41,7 @@ namespace TodoApp.Repository
                 JsonSerializer.Serialize(task));
 
             _tasks.Add(task);
+            _taskHeadings.Add(task.Heading);
         }
 
         public TodoTask GetById(Guid taskId)
@@ -103,6 +104,7 @@ namespace TodoApp.Repository
             TodoTask taskToBeDeleted = _tasks.FirstOrDefault(task => task.Id == taskId)
                                             ?? throw new TaskNotFoundException();
             _tasks.Remove(taskToBeDeleted);
+            _taskHeadings.Remove(taskToBeDeleted.Heading);
 
             File.WriteAllText(
                 _tasksFile,
@@ -112,16 +114,17 @@ namespace TodoApp.Repository
         public void Update(
                 Guid taskId,
                 Guid userId,
-                string taskheading,
-                string taskDescription,
+                string taskHeading,
+                string? taskDescription,
                 DateTime targetDate,
                 Periodicity taskRecurrence,
                 TaskCompletionStatus taskStatus)
         {
             TodoTask task = GetById(taskId);
+            _taskHeadings.Remove(task.Heading);
 
             task.UserId = userId;
-            task.Heading = taskheading;
+            task.Heading = taskHeading;
             task.Description = taskDescription;
             task.TargetDate = targetDate;
             task.Recurrence = taskRecurrence;
@@ -130,6 +133,13 @@ namespace TodoApp.Repository
             File.WriteAllText(
                 _tasksFile,
                 JsonSerializer.Serialize(_tasks));
+
+            _taskHeadings.Add(taskHeading);
+        }
+
+        public bool TaskExists(string taskHeading)
+        {
+            return _taskHeadings.Contains(taskHeading);
         }
     }
 }
