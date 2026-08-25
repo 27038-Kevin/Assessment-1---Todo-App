@@ -8,8 +8,8 @@ namespace TodoApp.Repository
     public class TaskRepository
     {
         private readonly string _tasksFile;
-
         private readonly List<TodoTask> _tasks = null!;
+        private readonly HashSet<string> _taskHeadings = null!;
 
         public TaskRepository(string tasksDirectoryPath, Guid userId)
         {
@@ -30,6 +30,8 @@ namespace TodoApp.Repository
             // If repository not found, throw exception
             if (_tasks is null)
                 throw new UserNotFoundException("User file could not be found");
+
+            _taskHeadings = [.. _tasks.Select(task => task.Heading)];
         }
 
         public void Add(TodoTask task)
